@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>JobHub</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0b1020">
+
+  <link rel="stylesheet" href="/static/style6.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>JobHub</h1>
+      <p class="sub">Job Application Tracker (Installable PWA)</p>
+    </div>
+    <button id="installBtn" class="ghost" hidden>Install</button>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Add Application</h2>
+      <form id="form" class="form">
+        <input name="company" placeholder="Company (e.g., Microsoft)" required />
+        <input name="role" placeholder="Role (e.g., Software Engineer Intern)" required />
+        <input name="link" placeholder="Job link (optional)" />
+        <select name="status">
+          <option>Applied</option>
+          <option>Interview</option>
+          <option>Offer</option>
+          <option>Rejected</option>
+        </select>
+        <button type="submit">Add</button>
+      </form>
+      <p class="hint">Tip: Install it on your phone to show employers a “mobile app”.</p>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Your Pipeline</h2>
+        <button id="refresh" class="ghost">Refresh</button>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Follow-up Generator</h2>
+      <p class="hint">Pick an application and generate a clean follow-up email.</p>
+      <select id="pick" class="wide"></select>
+      <button id="gen" class="wide">Generate Follow-up</button>
+      <textarea id="out" rows="8" placeholder="Your follow-up email appears here..."></textarea>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+  </script>
+</body>
+</html>
